@@ -9,18 +9,99 @@
 </head>
 <body>
   <div id="app" class="app">
+
+    <!-- Site name and cart access. -->
     <header class="site-header">
-      <h1 class="logo">{{ siteName }}</h1>
+      <h1 class="logo">
+        <button type="button" v-on:click="showCheckout = false">{{ siteName }}</button>
+      </h1>
+      <button
+        type="button"
+        class="cart-button"
+        v-on:click="toggleCheckout()"
+        aria-label="Toggle cart">
+        <img
+          src="assets/icons/cart.png"
+          alt=""
+          width="22"
+          height="22">
+        <span class="cart-count" v-if="cartItemCount">{{ cartItemCount }}</span>
+      </button>
     </header>
 
     <main>
-      <section class="intro">
-        <h2>After School Arts & Crafts Club</h2>
-        <p>A little creativity, a lot to discover.</p>
+
+      <!-- Show the catalogue or checkout based on the selected view. -->
+      <section v-if="!showCheckout" class="catalogue">
+        <div class="intro">
+          <h2>After School Arts & Crafts Club</h2>
+          <p>A little creativity, a lot to discover.</p>
+        </div>
+      </section>
+
+      <section v-else class="checkout">
+        <button type="button" class="back-button" v-on:click="showCheckout = false">← Keep browsing</button>
+        <div class="checkout-layout">
+
+          <!-- Customer details. -->
+          <div class="panel checkout-form">
+            <h2>Checkout</h2>
+            <div class="field">
+              <label for="name">Name</label>
+              <input
+                id="name"
+                v-model.trim="order.name"
+                type="text"
+                autocomplete="given-name">
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone number</label>
+              <input
+                id="phone"
+                v-model="order.phone"
+                type="tel"
+                inputmode="numeric"
+                autocomplete="tel">
+            </div>
+
+            <button class="primary-button" type="button" disabled>Place Order</button>
+          </div>
+
+          <!-- Cart status and the entered order details. -->
+          <aside class="panel">
+            <h2>Cart summary</h2>
+            <p class="empty-cart">Your cart is empty.</p>
+            <h3>Order Information</h3>
+            <dl class="order-info">
+              <div>
+                <dt>Name</dt>
+                <dd>
+                  <span v-if="order.name">{{ order.name }}</span>
+                  <span v-else>—</span>
+                </dd>
+              </div>
+
+              <div>
+                <dt>Phone</dt>
+                <dd>
+                  <span v-if="order.phone">{{ order.phone }}</span>
+                  <span v-else>—</span>
+                </dd>
+              </div>
+
+              <div>
+                <dt>Items in cart</dt>
+                <dd>{{ cartItemCount }}</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
       </section>
     </main>
   </div>
 
+  <!-- The Vue app. -->
   <script src="app.js"></script>
 </body>
 </html>
