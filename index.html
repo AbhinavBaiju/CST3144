@@ -37,6 +37,19 @@
           <h2>After School Arts & Crafts Club</h2>
           <p>A little creativity, a lot to discover.</p>
         </div>
+
+        <!-- Class cards and booking buttons. -->
+        <div class="lesson-grid">
+          <article class="lesson-card">
+            <div class="lesson-image image-space" aria-hidden="true"></div>
+            <div class="card-body">
+              <h3>{{ lesson.subject }}</h3>
+              <p class="location">{{ lesson.location }}</p>
+              <p class="price">AED {{ lesson.price }} <span>/ class</span></p>
+              <button type="button" class="primary-button" v-on:click="addToCart(lesson)">Book My Spot</button>
+            </div>
+          </article>
+        </div>
       </section>
 
       <section v-else class="checkout">
@@ -68,10 +81,14 @@
             <button class="primary-button" type="button" disabled>Place Order</button>
           </div>
 
-          <!-- Cart status and the entered order details. -->
+          <!-- Selected classes and the entered order details. -->
           <aside class="panel">
             <h2>Cart summary</h2>
-            <p class="empty-cart">Your cart is empty.</p>
+            <p v-if="!cartItemCount" class="empty-cart">Your cart is empty.</p>
+            <ul v-else class="cart-list">
+              <li v-for="(id, index) in cart">{{ lesson.subject }} · AED {{ lesson.price }}</li>
+            </ul>
+
             <h3>Order Information</h3>
             <dl class="order-info">
               <div>
@@ -101,7 +118,8 @@
     </main>
   </div>
 
-  <!-- The Vue app. -->
+  <!-- Class data and the Vue app. -->
+  <script src="lessons.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
