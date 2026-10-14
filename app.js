@@ -7,7 +7,7 @@ const myApp = createApp({
       siteName: 'perch',
       showCheckout: false,
       cart: [],
-      lesson: lessons[0],
+      lessons: lessons,
       order: { name: '', phone: '' }
     };
   },
@@ -18,6 +18,15 @@ const myApp = createApp({
     // Switch between the class list and the checkout page.
     toggleCheckout() {
       this.showCheckout = this.showCheckout ? false : true;
+    },
+
+    // Match a selected ID to its class details.
+    lessonById(id) {
+      for (let i = 0; i < this.lessons.length; i++) {
+        if (this.lessons[i].id === id) {
+          return this.lessons[i];
+        }
+      }
     },
 
     // Store one class ID for each selection.

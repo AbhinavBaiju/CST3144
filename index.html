@@ -40,7 +40,7 @@
 
         <!-- Class cards and booking buttons. -->
         <div class="lesson-grid">
-          <article class="lesson-card">
+          <article v-for="lesson in lessons" class="lesson-card">
             <div class="lesson-image image-space" aria-hidden="true"></div>
             <div class="card-body">
               <h3>{{ lesson.subject }}</h3>
@@ -86,7 +86,7 @@
             <h2>Cart summary</h2>
             <p v-if="!cartItemCount" class="empty-cart">Your cart is empty.</p>
             <ul v-else class="cart-list">
-              <li v-for="(id, index) in cart">{{ lesson.subject }} · AED {{ lesson.price }}</li>
+              <li v-for="(id, index) in cart">{{ lessonById(id).subject }} · AED {{ lessonById(id).price }}</li>
             </ul>
 
             <h3>Order Information</h3>
