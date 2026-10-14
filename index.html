@@ -41,10 +41,22 @@
         <!-- Class cards and booking buttons. -->
         <div class="lesson-grid">
           <article v-for="lesson in lessons" class="lesson-card">
-            <div class="lesson-image image-space" aria-hidden="true"></div>
+            <img
+              class="lesson-image"
+              v-bind:src="lesson.image"
+              v-bind:alt="lesson.imageAlt"
+              width="600"
+              height="320">
             <div class="card-body">
               <h3>{{ lesson.subject }}</h3>
-              <p class="location">{{ lesson.location }}</p>
+              <p class="location">
+                <img
+                  src="assets/icons/location.png"
+                  alt=""
+                  width="15"
+                  height="15">
+                {{ lesson.location }}
+              </p>
               <p class="price">AED {{ lesson.price }} <span>/ class</span></p>
               <button type="button" class="primary-button" v-on:click="addToCart(lesson)">Book My Spot</button>
             </div>
