@@ -402,3 +402,93 @@ button {
   color: #365632;
   font-weight: 500;
 }
+
+/* Keyboard focus. */
+button:focus-visible, input:focus-visible {
+  outline: 3px solid #88423F;
+  outline-offset: 4px;
+}
+
+.field input[aria-invalid="true"] {
+  border-color: #9C303D;
+}
+
+.logo button {
+  min-height: 48px;
+}
+
+.back-button {
+  min-height: 44px;
+  text-align: left;
+}
+
+/* Layout adjustments for smaller screens. */
+@media (max-width: 1000px) {
+  .lesson-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 20px 16px 32px;
+  }
+
+  .logo {
+    font-size: 40px;
+  }
+
+  .intro {
+    margin: 16px 0 24px;
+  }
+
+  .intro h2 {
+    font-size: 16px;
+  }
+
+  .lesson-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+
+  .checkout {
+    margin-top: 16px;
+  }
+
+  .back-button {
+    margin-bottom: 12px;
+  }
+
+  .cart-item {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    column-gap: 10px;
+    row-gap: 4px;
+  }
+
+  .cart-item img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .line-total {
+    grid-column: 2;
+  }
+
+  .order-info div {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .order-info dd {
+    margin-left: auto;
+  }
+}

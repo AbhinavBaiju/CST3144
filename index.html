@@ -13,20 +13,21 @@
     <!-- Site name and cart access. -->
     <header class="site-header">
       <h1 class="logo">
-        <button type="button" v-on:click="showCheckout = false">{{ siteName }}</button>
+        <button type="button" v-on:click="showCheckout = false" aria-label="Perch home">{{ siteName }}</button>
       </h1>
       <button
         type="button"
         class="cart-button"
         v-on:click="toggleCheckout()"
-        aria-label="Toggle cart"
+        v-bind:aria-label="'Cart, ' + cartItemCount + ' items'"
+        v-bind:aria-expanded="showCheckout"
         v-bind:disabled="!cartItemCount">
         <img
           src="assets/icons/cart.png"
           alt=""
           width="22"
           height="22">
-        <span class="cart-count" v-if="cartItemCount">{{ cartItemCount }}</span>
+        <span class="cart-count" v-if="cartItemCount" aria-hidden="true">{{ cartItemCount }}</span>
       </button>
     </header>
 
@@ -59,7 +60,13 @@
                 {{ lesson.location }}
               </p>
               <p class="price">AED {{ lesson.price }} <span>/ class</span></p>
-              <button type="button" class="primary-button" v-on:click="addToCart(lesson)">Book My Spot</button>
+              <button
+                type="button"
+                class="primary-button"
+                v-on:click="addToCart(lesson)"
+                v-bind:aria-label="'Book My Spot: ' + lesson.subject">
+                Book My Spot
+              </button>
             </div>
           </article>
         </div>
@@ -79,8 +86,12 @@
                 v-model.trim="order.name"
                 type="text"
                 autocomplete="given-name"
+                v-bind:aria-invalid="nameInvalid"
+                aria-describedby="name-error"
                 v-on:input="submitted = false">
-              <p v-if="nameInvalid" class="field-error">Use letters only for your name.</p>
+              <p id="name-error" class="field-error">
+                <span v-if="nameInvalid">Use letters only for your name.</span>
+              </p>
             </div>
 
             <div class="field">
@@ -91,8 +102,12 @@
                 type="tel"
                 inputmode="numeric"
                 autocomplete="tel"
+                v-bind:aria-invalid="phoneInvalid"
+                aria-describedby="phone-error"
                 v-on:input="submitted = false">
-              <p v-if="phoneInvalid" class="field-error">Use numbers only for your phone number.</p>
+              <p id="phone-error" class="field-error">
+                <span v-if="phoneInvalid">Use numbers only for your phone number.</span>
+              </p>
             </div>
 
             <button
