@@ -69,7 +69,7 @@
         <button type="button" class="back-button" v-on:click="showCheckout = false">← Keep browsing</button>
         <div class="checkout-layout">
 
-          <!-- Customer details. -->
+          <!-- Customer details and order confirmation. -->
           <div class="panel checkout-form">
             <h2>Checkout</h2>
             <div class="field">
@@ -78,7 +78,9 @@
                 id="name"
                 v-model.trim="order.name"
                 type="text"
-                autocomplete="given-name">
+                autocomplete="given-name"
+                v-on:input="submitted = false">
+              <p v-if="nameInvalid" class="field-error">Use letters only for your name.</p>
             </div>
 
             <div class="field">
@@ -88,10 +90,19 @@
                 v-model="order.phone"
                 type="tel"
                 inputmode="numeric"
-                autocomplete="tel">
+                autocomplete="tel"
+                v-on:input="submitted = false">
+              <p v-if="phoneInvalid" class="field-error">Use numbers only for your phone number.</p>
             </div>
 
-            <button class="primary-button" type="button" disabled>Place Order</button>
+            <button
+              class="primary-button"
+              type="button"
+              v-on:click="placeOrder()"
+              v-bind:disabled="!canCheckout">
+              Place Order
+            </button>
+            <p v-if="submitted" class="confirmation" role="status">Order submitted!</p>
           </div>
 
           <!-- Selected classes and the entered order details. -->

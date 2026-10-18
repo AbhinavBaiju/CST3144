@@ -6,6 +6,7 @@ const myApp = createApp({
     return {
       siteName: 'perch',
       showCheckout: false,
+      submitted: false,
       cart: [],
       lessons: lessons,
       order: { name: '', phone: '' }
@@ -36,11 +37,57 @@ const myApp = createApp({
     // Store one class ID for each selection.
     addToCart(lesson) {
       this.cart.push(lesson.id);
+      this.submitted = false;
+    },
+
+    // Show confirmation when the checkout details are valid.
+    placeOrder() {
+      if (this.canCheckout) {
+        this.submitted = true;
+      }
     }
   },
 
   // Values calculated from the current state.
   computed: {
+
+    // Accept a nonempty name containing English letters only.
+    validName() {
+      return /^[A-Za-z]+$/.test(this.order.name);
+    },
+
+    // Check digits without converting the phone number to a number.
+    validPhone() {
+      return /^[0-9]+$/.test(this.order.phone);
+    },
+
+    nameInvalid() {
+      if (this.order.name === '') {
+        return false;
+      }
+
+      return !this.validName;
+    },
+
+    phoneInvalid() {
+      if (this.order.phone === '') {
+        return false;
+      }
+
+      return !this.validPhone;
+    },
+
+    canCheckout() {
+      if (this.cartItemCount === 0) {
+        return false;
+      }
+
+      if (!this.validName) {
+        return false;
+      }
+
+      return this.validPhone;
+    },
 
     cartItemCount() {
       return this.cart.length;

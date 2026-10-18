@@ -386,3 +386,19 @@ button {
   color: #96736F;
   cursor: not-allowed;
 }
+
+/* Validation and confirmation messages. */
+.field-error {
+  margin: 6px 0 0;
+  color: #9C303D;
+  font-size: 13px;
+}
+
+.confirmation {
+  margin: 16px 0 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: #EDF3E9;
+  color: #365632;
+  font-weight: 500;
+}
