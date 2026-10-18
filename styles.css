@@ -324,12 +324,65 @@ button {
   color: #7A5754;
 }
 
-/* Cart selections. */
+/* Cart rows and totals. */
 .cart-list {
-  padding-left: 20px;
-  font-size: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.cart-list li {
-  margin-bottom: 10px;
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px dashed #E4C8C2;
+}
+
+.cart-item:first-child {
+  padding-top: 0;
+}
+
+.cart-item img {
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.cart-item-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item h3 {
+  margin: 0 0 4px;
+  color: #2B1B1A;
+  font-size: 14px;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.cart-item p {
+  margin: 2px 0;
+  color: #7A5754;
+  font-size: 12px;
+}
+
+.line-total {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+  font-size: 18px;
+}
+
+.cart-button:disabled {
+  color: #96736F;
+  cursor: not-allowed;
 }

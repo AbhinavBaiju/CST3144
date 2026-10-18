@@ -20,13 +20,17 @@ const myApp = createApp({
       this.showCheckout = this.showCheckout ? false : true;
     },
 
-    // Match a selected ID to its class details.
-    lessonById(id) {
-      for (let i = 0; i < this.lessons.length; i++) {
-        if (this.lessons[i].id === id) {
-          return this.lessons[i];
+    // Count how many times this class was selected.
+    cartCount(id) {
+      let count = 0;
+
+      for (let i = 0; i < this.cart.length; i++) {
+        if (this.cart[i] === id) {
+          count++;
         }
       }
+
+      return count;
     },
 
     // Store one class ID for each selection.
@@ -40,6 +44,41 @@ const myApp = createApp({
 
     cartItemCount() {
       return this.cart.length;
+    },
+
+    // Group selected classes and attach their quantities.
+    cartItems() {
+      let items = [];
+
+      for (let i = 0; i < this.lessons.length; i++) {
+        let lesson = this.lessons[i];
+        let quantity = this.cartCount(lesson.id);
+
+        if (quantity > 0) {
+          items.push({
+            id: lesson.id,
+            subject: lesson.subject,
+            location: lesson.location,
+            price: lesson.price,
+            image: lesson.image,
+            imageAlt: lesson.imageAlt,
+            quantity: quantity
+          });
+        }
+      }
+
+      return items;
+    },
+
+    // Add each class price multiplied by its selected quantity.
+    cartTotal() {
+      let total = 0;
+
+      for (let i = 0; i < this.lessons.length; i++) {
+        total = total + this.lessons[i].price * this.cartCount(this.lessons[i].id);
+      }
+
+      return total;
     }
   }
 });

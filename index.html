@@ -19,7 +19,8 @@
         type="button"
         class="cart-button"
         v-on:click="toggleCheckout()"
-        aria-label="Toggle cart">
+        aria-label="Toggle cart"
+        v-bind:disabled="!cartItemCount">
         <img
           src="assets/icons/cart.png"
           alt=""
@@ -98,8 +99,26 @@
             <h2>Cart summary</h2>
             <p v-if="!cartItemCount" class="empty-cart">Your cart is empty.</p>
             <ul v-else class="cart-list">
-              <li v-for="(id, index) in cart">{{ lessonById(id).subject }} · AED {{ lessonById(id).price }}</li>
+              <li v-for="item in cartItems" class="cart-item">
+                <img
+                  v-bind:src="item.image"
+                  alt=""
+                  width="56"
+                  height="56">
+                <div class="cart-item-details">
+                  <h3>{{ item.subject }}</h3>
+                  <p>{{ item.location }}</p>
+                  <p>Qty {{ item.quantity }} · AED {{ item.price }} each</p>
+                </div>
+
+                <span class="line-total">AED {{ (item.price * item.quantity) }}</span>
+              </li>
             </ul>
+
+            <div class="cart-total">
+              <span>Total</span>
+              <strong>AED {{ cartTotal }}</strong>
+            </div>
 
             <h3>Order Information</h3>
             <dl class="order-info">
