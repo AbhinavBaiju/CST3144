@@ -498,3 +498,16 @@ button:focus-visible, input:focus-visible {
   color: #7A5754;
   font-size: 13px;
 }
+
+/* Remove a single cart selection. */
+.remove-button {
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border: 1px solid #E4C8C2;
+  border-radius: 8px;
+  background: #FFF5F3;
+  color: #88423F;
+  font: inherit;
+  font-size: 12px;
+}

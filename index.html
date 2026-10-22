@@ -137,6 +137,13 @@
                   <h3>{{ item.subject }}</h3>
                   <p>{{ item.location }}</p>
                   <p>Qty {{ item.quantity }} · AED {{ item.price }} each</p>
+                  <button
+                    type="button"
+                    class="remove-button"
+                    v-on:click="removeFromCart(item.id)"
+                    v-bind:aria-label="'Remove one selection: ' + item.subject">
+                    Remove one
+                  </button>
                 </div>
 
                 <span class="line-total">AED {{ (item.price * item.quantity) }}</span>

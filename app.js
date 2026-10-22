@@ -51,6 +51,27 @@ const myApp = createApp({
       }
     },
 
+    // Remove one matching ID and keep the other selections.
+    removeFromCart(id) {
+      let remainingCart = [];
+      let removed = false;
+
+      for (let i = 0; i < this.cart.length; i++) {
+        if (this.cart[i] === id) {
+          if (!removed) {
+            removed = true;
+          } else {
+            remainingCart.push(this.cart[i]);
+          }
+        } else {
+          remainingCart.push(this.cart[i]);
+        }
+      }
+
+      this.cart = remainingCart;
+      this.submitted = false;
+    },
+
     // Show confirmation when the checkout details are valid.
     placeOrder() {
       if (this.canCheckout) {
