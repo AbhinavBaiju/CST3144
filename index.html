@@ -60,9 +60,11 @@
                 {{ lesson.location }}
               </p>
               <p class="price">AED {{ lesson.price }} <span>/ class</span></p>
+              <p class="availability">Spaces left: {{ spacesLeft(lesson) }}</p>
               <button
                 type="button"
                 class="primary-button"
+                v-bind:disabled="!canAddToCart(lesson)"
                 v-on:click="addToCart(lesson)"
                 v-bind:aria-label="'Book My Spot: ' + lesson.subject">
                 Book My Spot

@@ -34,10 +34,21 @@ const myApp = createApp({
       return count;
     },
 
+    // Subtract the selected quantity from the class capacity.
+    spacesLeft(lesson) {
+      return lesson.spaces - this.cartCount(lesson.id);
+    },
+
+    canAddToCart(lesson) {
+      return this.spacesLeft(lesson) > 0;
+    },
+
     // Store one class ID for each selection.
     addToCart(lesson) {
-      this.cart.push(lesson.id);
-      this.submitted = false;
+      if (this.canAddToCart(lesson)) {
+        this.cart.push(lesson.id);
+        this.submitted = false;
+      }
     },
 
     // Show confirmation when the checkout details are valid.

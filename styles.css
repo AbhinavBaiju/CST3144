@@ -492,3 +492,9 @@ button:focus-visible, input:focus-visible {
     margin-left: auto;
   }
 }
+
+/* Remaining class spaces. */
+.availability {
+  color: #7A5754;
+  font-size: 13px;
+}
