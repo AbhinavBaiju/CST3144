@@ -40,9 +40,31 @@
           <p>A little creativity, a lot to discover.</p>
         </div>
 
+        <!-- Catalogue sorting controls. -->
+        <div class="catalogue-controls">
+          <div class="catalogue-control">
+            <label for="sort-by">Sort by</label>
+            <select id="sort-by" v-model="sortBy">
+              <option value="">Original order</option>
+              <option value="subject">Subject</option>
+              <option value="location">Location</option>
+              <option value="price">Price</option>
+              <option value="spaces">Spaces</option>
+            </select>
+          </div>
+
+          <div class="catalogue-control">
+            <label for="sort-order">Order</label>
+            <select id="sort-order" v-model="sortOrder" v-bind:disabled="!sortBy">
+              <option value="ascending">Ascending</option>
+              <option value="descending">Descending</option>
+            </select>
+          </div>
+        </div>
+
         <!-- Class cards and booking buttons. -->
         <div class="lesson-grid">
-          <article v-for="lesson in lessons" class="lesson-card">
+          <article v-for="lesson in sortedLessons" class="lesson-card">
             <img
               class="lesson-image"
               v-bind:src="lesson.image"
@@ -60,7 +82,7 @@
                 {{ lesson.location }}
               </p>
               <p class="price">AED {{ lesson.price }} <span>/ class</span></p>
-              <p class="availability">Spaces left: {{ spacesLeft(lesson) }}</p>
+              <p class="availability">Spaces left: {{ lesson.remainingSpaces }}</p>
               <button
                 type="button"
                 class="primary-button"

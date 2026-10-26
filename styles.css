@@ -511,3 +511,50 @@ button:focus-visible, input:focus-visible {
   font: inherit;
   font-size: 12px;
 }
+
+/* Catalogue selectors. */
+.catalogue-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.catalogue-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 180px;
+}
+
+.catalogue-control label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.catalogue-control select {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #E4C8C2;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #2B1B1A;
+  font: inherit;
+}
+
+.catalogue-control select:disabled {
+  color: #72514D;
+}
+
+select:focus-visible {
+  outline: 3px solid #88423F;
+  outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+  .catalogue-control {
+    width: 100%;
+    min-width: 0;
+  }
+}

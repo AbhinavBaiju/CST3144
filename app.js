@@ -9,6 +9,8 @@ const myApp = createApp({
       submitted: false,
       cart: [],
       lessons: lessons,
+      sortBy: '',
+      sortOrder: 'ascending',
       order: { name: '', phone: '' }
     };
   },
@@ -123,6 +125,73 @@ const myApp = createApp({
 
     cartItemCount() {
       return this.cart.length;
+    },
+
+    // Sort display copies without changing the original class list.
+    sortedLessons() {
+      let displayedLessons = [];
+
+      for (let i = 0; i < this.lessons.length; i++) {
+        let lesson = this.lessons[i];
+
+        displayedLessons.push({
+          id: lesson.id,
+          subject: lesson.subject,
+          location: lesson.location,
+          price: lesson.price,
+          spaces: lesson.spaces,
+          remainingSpaces: this.spacesLeft(lesson),
+          image: lesson.image,
+          imageAlt: lesson.imageAlt
+        });
+      }
+
+      if (this.sortBy === '') {
+        return displayedLessons;
+      }
+
+      let sortBy = this.sortBy;
+      let sortOrder = this.sortOrder;
+
+      function compare(a, b) {
+        let first = a.subject;
+        let second = b.subject;
+
+        if (sortBy === 'location') {
+          first = a.location;
+          second = b.location;
+        }
+
+        if (sortBy === 'price') {
+          first = a.price;
+          second = b.price;
+        }
+
+        if (sortBy === 'spaces') {
+          first = a.remainingSpaces;
+          second = b.remainingSpaces;
+        }
+
+        if (first > second) {
+          if (sortOrder === 'ascending') {
+            return 1;
+          }
+
+          return -1;
+        }
+
+        if (first < second) {
+          if (sortOrder === 'ascending') {
+            return -1;
+          }
+
+          return 1;
+        }
+
+        return 0;
+      }
+
+      return displayedLessons.sort(compare);
     },
 
     // Group selected classes and attach their quantities.
