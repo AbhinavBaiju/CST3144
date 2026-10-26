@@ -40,8 +40,17 @@
           <p>A little creativity, a lot to discover.</p>
         </div>
 
-        <!-- Catalogue sorting controls. -->
+        <!-- Catalogue search and sorting controls. -->
         <div class="catalogue-controls">
+          <div class="catalogue-control search-control">
+            <label for="lesson-search">Search classes</label>
+            <input
+              id="lesson-search"
+              v-model.trim="searchQuery"
+              type="search"
+              placeholder="Subject, location, price or spaces">
+          </div>
+
           <div class="catalogue-control">
             <label for="sort-by">Sort by</label>
             <select id="sort-by" v-model="sortBy">
@@ -61,6 +70,9 @@
             </select>
           </div>
         </div>
+
+        <p class="result-count" role="status">Classes found: {{ sortedLessons.length }}</p>
+        <p v-if="!sortedLessons.length" class="no-results">No classes match your search.</p>
 
         <!-- Class cards and booking buttons. -->
         <div class="lesson-grid">

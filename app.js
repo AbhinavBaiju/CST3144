@@ -11,6 +11,7 @@ const myApp = createApp({
       lessons: lessons,
       sortBy: '',
       sortOrder: 'ascending',
+      searchQuery: '',
       order: { name: '', phone: '' }
     };
   },
@@ -127,12 +128,45 @@ const myApp = createApp({
       return this.cart.length;
     },
 
+    // Match one literal query against the searchable class details.
+    filteredLessons() {
+      let matches = [];
+      let query = this.searchQuery.toLowerCase();
+
+      for (let i = 0; i < this.lessons.length; i++) {
+        let lesson = this.lessons[i];
+        let matched = false;
+
+        if (lesson.subject.toLowerCase().indexOf(query) > -1) {
+          matched = true;
+        }
+
+        if (lesson.location.toLowerCase().indexOf(query) > -1) {
+          matched = true;
+        }
+
+        if (('' + lesson.price).indexOf(query) > -1) {
+          matched = true;
+        }
+
+        if (('' + this.spacesLeft(lesson)).indexOf(query) > -1) {
+          matched = true;
+        }
+
+        if (matched) {
+          matches.push(lesson);
+        }
+      }
+
+      return matches;
+    },
+
     // Sort display copies without changing the original class list.
     sortedLessons() {
       let displayedLessons = [];
 
-      for (let i = 0; i < this.lessons.length; i++) {
-        let lesson = this.lessons[i];
+      for (let i = 0; i < this.filteredLessons.length; i++) {
+        let lesson = this.filteredLessons[i];
 
         displayedLessons.push({
           id: lesson.id,

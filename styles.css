@@ -533,7 +533,7 @@ button:focus-visible, input:focus-visible {
   font-weight: 600;
 }
 
-.catalogue-control select {
+.catalogue-control select, .catalogue-control input {
   min-height: 44px;
   padding: 10px 12px;
   border: 1px solid #E4C8C2;
@@ -555,6 +555,30 @@ select:focus-visible {
 @media (max-width: 600px) {
   .catalogue-control {
     width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Search field and result feedback. */
+.search-control {
+  flex: 1;
+  min-width: 240px;
+}
+
+.result-count {
+  margin: 0 0 16px;
+  color: #7A5754;
+  font-size: 14px;
+}
+
+.no-results {
+  padding: 24px;
+  border-radius: 16px;
+  background: #FFFFFF;
+}
+
+@media (max-width: 600px) {
+  .search-control {
     min-width: 0;
   }
 }
