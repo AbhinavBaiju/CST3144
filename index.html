@@ -134,15 +134,14 @@
               <label for="phone">Phone number</label>
               <input
                 id="phone"
-                v-model="order.phone"
+                v-model.trim="order.phone"
                 type="tel"
-                inputmode="numeric"
                 autocomplete="tel"
                 v-bind:aria-invalid="phoneInvalid"
                 aria-describedby="phone-error"
                 v-on:input="submitted = false">
               <p id="phone-error" class="field-error">
-                <span v-if="phoneInvalid">Use numbers only for your phone number.</span>
+                <span v-if="phoneInvalid">Use a UAE mobile number, such as 050 123 4567 or +971 50 123 4567.</span>
               </p>
             </div>
 

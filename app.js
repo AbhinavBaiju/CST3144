@@ -91,9 +91,11 @@ const myApp = createApp({
       return /^[A-Za-z]+$/.test(this.order.name);
     },
 
-    // Check digits without converting the phone number to a number.
+    // Accept a UAE mobile like 050 123 4567, +971 50 123 4567 or 00971 50 123 4567.
     validPhone() {
-      return /^[0-9]+$/.test(this.order.phone);
+      const phone = this.order.phone.replaceAll(' ', '').replaceAll('-', '');
+
+      return /^(\+971|00971|0)5[0-9]{8}$/.test(phone);
     },
 
     nameInvalid() {
