@@ -21,7 +21,7 @@
         v-on:click="toggleCheckout()"
         v-bind:aria-label="'Cart, ' + cartItemCount + ' items'"
         v-bind:aria-expanded="showCheckout"
-        v-bind:disabled="!cartItemCount">
+        v-bind:disabled="!cartItemCount && !showCheckout">
         <img
           src="assets/icons/cart.png"
           alt=""
@@ -140,6 +140,7 @@
                 v-model.trim="order.phone"
                 type="tel"
                 inputmode="numeric"
+                placeholder="0501234567"
                 autocomplete="tel"
                 v-bind:aria-invalid="phoneInvalid"
                 aria-describedby="phone-error"
@@ -177,6 +178,7 @@
                   <button
                     type="button"
                     class="remove-button"
+                    v-bind:disabled="ordering"
                     v-on:click="removeFromCart(item._id)"
                     v-bind:aria-label="'Remove one selection: ' + item.topic">
                     Remove one

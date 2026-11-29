@@ -7,6 +7,7 @@ let webstore = new Vue({
     apiUrl: 'http://localhost:3000',
     showCheckout: false,
     submitted: false,
+    ordering: false,
     cart: [],
     lessons: [],
     sortBy: '',
@@ -56,6 +57,10 @@ let webstore = new Vue({
     },
 
     canAddToCart(lesson) {
+      if (this.ordering) {
+        return false;
+      }
+
       return this.spacesLeft(lesson) > 0;
     },
 
@@ -93,11 +98,59 @@ let webstore = new Vue({
       }
     },
 
-    // Show confirmation when the checkout details are valid.
+    // Save the order with POST, then update the class spaces.
     placeOrder() {
       if (this.canCheckout) {
-        this.submitted = true;
+        let order = {
+          name: this.order.name,
+          phone: this.order.phone,
+          lessonIDs: this.cart,
+          spaces: this.cart.length
+        };
+
+        // Stop a second click while the order is being saved.
+        this.ordering = true;
+
+        fetch(this.apiUrl + '/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(order)
+        }).then(function(response) {
+          // Only update spaces and confirm when the server saved the order.
+          if (response.ok) {
+            response.json().then(function(json) {
+              if (json.insertedId) {
+                webstore.updateSpaces();
+              }
+
+              webstore.ordering = false;
+            });
+          } else {
+            webstore.ordering = false;
+          }
+        });
       }
+    },
+
+    // Send the new number of spaces for each ordered class with PUT.
+    updateSpaces() {
+      for (let i = 0; i < this.lessons.length; i++) {
+        let lesson = this.lessons[i];
+        let count = this.cartCount(lesson._id);
+
+        if (count > 0) {
+          lesson.space = lesson.space - count;
+
+          fetch(this.apiUrl + '/lessons/' + lesson._id, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ space: lesson.space })
+          });
+        }
+      }
+
+      this.cart = [];
+      this.submitted = true;
     }
   },
 
@@ -131,6 +184,10 @@ let webstore = new Vue({
     },
 
     canCheckout() {
+      if (this.ordering) {
+        return false;
+      }
+
       if (this.cartItemCount === 0) {
         return false;
       }
