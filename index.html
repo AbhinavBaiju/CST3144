@@ -27,6 +27,7 @@
           alt=""
           width="22"
           height="22">
+        <span class="cart-label">Cart</span>
         <span class="cart-count" v-if="cartItemCount" aria-hidden="true">{{ cartItemCount }}</span>
       </button>
     </header>
@@ -55,10 +56,10 @@
             <label for="sort-by">Sort by</label>
             <select id="sort-by" v-model="sortBy">
               <option value="">Original order</option>
-              <option value="subject">Subject</option>
+              <option value="topic">Subject</option>
               <option value="location">Location</option>
               <option value="price">Price</option>
-              <option value="spaces">Spaces</option>
+              <option value="space">Spaces</option>
             </select>
           </div>
 
@@ -71,20 +72,22 @@
           </div>
         </div>
 
-        <p class="result-count" role="status">Classes found: {{ sortedLessons.length }}</p>
-        <p v-if="!sortedLessons.length" class="no-results">No classes match your search.</p>
+        <p v-if="!lessons.length" class="result-count" role="status">Loading classes...</p>
+        <p v-else class="result-count" role="status">Classes found: {{ sortedLessons.length }}</p>
+        <p v-if="lessons.length && !sortedLessons.length" class="no-results">No classes match your search.</p>
 
-        <!-- Class cards and booking buttons. -->
+        <!-- Class cards and Add to Cart buttons. -->
         <div class="lesson-grid">
-          <article v-for="lesson in sortedLessons" class="lesson-card">
+          <article v-for="lesson in sortedLessons" v-bind:key="lesson._id" class="lesson-card">
             <img
               class="lesson-image"
-              v-bind:src="lesson.image"
+              v-bind:src="lessonImage(lesson.image)"
               v-bind:alt="lesson.imageAlt"
               width="600"
               height="320">
             <div class="card-body">
-              <h3>{{ lesson.subject }}</h3>
+              <p class="subject-label">Subject</p>
+              <h3>{{ lesson.topic }}</h3>
               <p class="location">
                 <img
                   src="assets/icons/location.png"
@@ -100,8 +103,8 @@
                 class="primary-button"
                 v-bind:disabled="!canAddToCart(lesson)"
                 v-on:click="addToCart(lesson)"
-                v-bind:aria-label="'Book My Spot: ' + lesson.subject">
-                Book My Spot
+                v-bind:aria-label="'Add to Cart: ' + lesson.topic">
+                Add to Cart
               </button>
             </div>
           </article>
@@ -136,12 +139,13 @@
                 id="phone"
                 v-model.trim="order.phone"
                 type="tel"
+                inputmode="numeric"
                 autocomplete="tel"
                 v-bind:aria-invalid="phoneInvalid"
                 aria-describedby="phone-error"
                 v-on:input="submitted = false">
               <p id="phone-error" class="field-error">
-                <span v-if="phoneInvalid">Use a UAE mobile number, such as 050 123 4567 or +971 50 123 4567.</span>
+                <span v-if="phoneInvalid">Use numbers only for your phone number.</span>
               </p>
             </div>
 
@@ -150,7 +154,7 @@
               type="button"
               v-on:click="placeOrder()"
               v-bind:disabled="!canCheckout">
-              Place Order
+              Checkout
             </button>
             <p v-if="submitted" class="confirmation" role="status">Order submitted!</p>
           </div>
@@ -160,21 +164,21 @@
             <h2>Cart summary</h2>
             <p v-if="!cartItemCount" class="empty-cart">Your cart is empty.</p>
             <ul v-else class="cart-list">
-              <li v-for="item in cartItems" class="cart-item">
+              <li v-for="item in cartItems" v-bind:key="item._id" class="cart-item">
                 <img
-                  v-bind:src="item.image"
+                  v-bind:src="lessonImage(item.image)"
                   alt=""
                   width="56"
                   height="56">
                 <div class="cart-item-details">
-                  <h3>{{ item.subject }}</h3>
+                  <h3>{{ item.topic }}</h3>
                   <p>{{ item.location }}</p>
                   <p>Qty {{ item.quantity }} · AED {{ item.price }} each</p>
                   <button
                     type="button"
                     class="remove-button"
-                    v-on:click="removeFromCart(item.id)"
-                    v-bind:aria-label="'Remove one selection: ' + item.subject">
+                    v-on:click="removeFromCart(item._id)"
+                    v-bind:aria-label="'Remove one selection: ' + item.topic">
                     Remove one
                   </button>
                 </div>
@@ -217,8 +221,7 @@
     </main>
   </div>
 
-  <!-- Class data and the Vue app. -->
-  <script src="lessons.js"></script>
+  <!-- Vue app. -->
   <script src="app.js"></script>
 </body>
 </html>

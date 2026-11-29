@@ -4,18 +4,33 @@ let webstore = new Vue({
   // Shared page, cart and checkout state.
   data: {
     siteName: 'perch',
+    apiUrl: 'http://localhost:3000',
     showCheckout: false,
     submitted: false,
     cart: [],
-    lessons: lessons,
+    lessons: [],
     sortBy: '',
     sortOrder: 'ascending',
     searchQuery: '',
     order: { name: '', phone: '' }
   },
 
+  // Fetch the class list from the Express server when the Vue app is created.
+  created: function() {
+    fetch(this.apiUrl + '/lessons').then(function(response) {
+      response.json().then(function(json) {
+        webstore.lessons = json;
+      });
+    });
+  },
+
   // Actions triggered by the page controls.
   methods: {
+
+    // Image URL on the Express server.
+    lessonImage(imageName) {
+      return this.apiUrl + '/images/' + imageName;
+    },
 
     // Switch between the class list and the checkout page.
     toggleCheckout() {
@@ -35,9 +50,9 @@ let webstore = new Vue({
       return count;
     },
 
-    // Subtract the selected quantity from the class capacity.
+    // Subtract the selected quantity from the class spaces.
     spacesLeft(lesson) {
-      return lesson.spaces - this.cartCount(lesson.id);
+      return lesson.space - this.cartCount(lesson._id);
     },
 
     canAddToCart(lesson) {
@@ -47,7 +62,7 @@ let webstore = new Vue({
     // Store one class ID for each selection.
     addToCart(lesson) {
       if (this.canAddToCart(lesson)) {
-        this.cart.push(lesson.id);
+        this.cart.push(lesson._id);
         this.submitted = false;
       }
     },
@@ -71,6 +86,11 @@ let webstore = new Vue({
 
       this.cart = remainingCart;
       this.submitted = false;
+
+      // Go back to the classes when the last selection is removed.
+      if (this.cart.length === 0) {
+        this.showCheckout = false;
+      }
     },
 
     // Show confirmation when the checkout details are valid.
@@ -89,11 +109,9 @@ let webstore = new Vue({
       return /^[A-Za-z]+$/.test(this.order.name);
     },
 
-    // Accept a UAE mobile like 050 123 4567, +971 50 123 4567 or 00971 50 123 4567.
+    // Phone must be numbers only.
     validPhone() {
-      const phone = this.order.phone.replaceAll(' ', '').replaceAll('-', '');
-
-      return /^(\+971|00971|0)5[0-9]{8}$/.test(phone);
+      return /^[0-9]+$/.test(this.order.phone);
     },
 
     nameInvalid() {
@@ -137,7 +155,7 @@ let webstore = new Vue({
         let lesson = this.lessons[i];
         let matched = false;
 
-        if (lesson.subject.toLowerCase().indexOf(query) > -1) {
+        if (lesson.topic.toLowerCase().indexOf(query) > -1) {
           matched = true;
         }
 
@@ -169,11 +187,11 @@ let webstore = new Vue({
         let lesson = this.filteredLessons[i];
 
         displayedLessons.push({
-          id: lesson.id,
-          subject: lesson.subject,
+          _id: lesson._id,
+          topic: lesson.topic,
           location: lesson.location,
           price: lesson.price,
-          spaces: lesson.spaces,
+          space: lesson.space,
           remainingSpaces: this.spacesLeft(lesson),
           image: lesson.image,
           imageAlt: lesson.imageAlt
@@ -188,8 +206,8 @@ let webstore = new Vue({
       let sortOrder = this.sortOrder;
 
       function compare(a, b) {
-        let first = a.subject;
-        let second = b.subject;
+        let first = a.topic;
+        let second = b.topic;
 
         if (sortBy === 'location') {
           first = a.location;
@@ -201,7 +219,7 @@ let webstore = new Vue({
           second = b.price;
         }
 
-        if (sortBy === 'spaces') {
+        if (sortBy === 'space') {
           first = a.remainingSpaces;
           second = b.remainingSpaces;
         }
@@ -234,14 +252,15 @@ let webstore = new Vue({
 
       for (let i = 0; i < this.lessons.length; i++) {
         let lesson = this.lessons[i];
-        let quantity = this.cartCount(lesson.id);
+        let quantity = this.cartCount(lesson._id);
 
         if (quantity > 0) {
           items.push({
-            id: lesson.id,
-            subject: lesson.subject,
+            _id: lesson._id,
+            topic: lesson.topic,
             location: lesson.location,
             price: lesson.price,
+            space: lesson.space,
             image: lesson.image,
             imageAlt: lesson.imageAlt,
             quantity: quantity
@@ -257,7 +276,7 @@ let webstore = new Vue({
       let total = 0;
 
       for (let i = 0; i < this.lessons.length; i++) {
-        total = total + this.lessons[i].price * this.cartCount(this.lessons[i].id);
+        total = total + this.lessons[i].price * this.cartCount(this.lessons[i]._id);
       }
 
       return total;
