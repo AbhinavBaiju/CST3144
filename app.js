@@ -10,23 +10,95 @@ let webstore = new Vue({
     ordering: false,
     cart: [],
     lessons: [],
+    teachers: [],
+    selectedTeacher: '',
+    teacherLessons: null,
+    searchResults: null,
     sortBy: '',
     sortOrder: 'ascending',
     searchQuery: '',
     order: { name: '', phone: '' }
   },
 
-  // Fetch the class list from the Express server when the Vue app is created.
+  // Fetch the class and teacher lists from the Express server when the Vue app is created.
   created: function() {
     fetch(this.apiUrl + '/lessons').then(function(response) {
       response.json().then(function(json) {
         webstore.lessons = json;
       });
     });
+
+    fetch(this.apiUrl + '/teachers').then(function(response) {
+      response.json().then(function(json) {
+        webstore.teachers = json;
+      });
+    });
   },
 
   // Actions triggered by the page controls.
   methods: {
+
+    // Ask the Express server for the classes matching the search text.
+    searchLessons() {
+      let query = this.searchQuery;
+
+      if (query === '') {
+        this.searchResults = null;
+      } else {
+        fetch(this.apiUrl + '/search?q=' + encodeURIComponent(query)).then(function(response) {
+          response.json().then(function(json) {
+            // Ignore a reply for search text that has since changed.
+            if (webstore.searchQuery === query) {
+              webstore.searchResults = json;
+            }
+          });
+        });
+      }
+    },
+
+    // Ask the Express server for the classes taught by the chosen teacher.
+    filterByTeacher() {
+      let teacher = this.selectedTeacher;
+
+      if (teacher === '') {
+        this.teacherLessons = null;
+      } else {
+        fetch(this.apiUrl + '/teachers/' + teacher + '/lessons').then(function(response) {
+          response.json().then(function(json) {
+            // Ignore a reply for a teacher who is no longer selected.
+            if (webstore.selectedTeacher === teacher) {
+              webstore.teacherLessons = json;
+            }
+          });
+        });
+      }
+    },
+
+    // Find the full name of the teacher for a class.
+    teacherName(lesson) {
+      for (let i = 0; i < this.teachers.length; i++) {
+        if (this.teachers[i].teacherId === lesson.teacherId) {
+          return this.teachers[i].firstName + ' ' + this.teachers[i].lastName;
+        }
+      }
+
+      return '';
+    },
+
+    // Check if a class is in the results (null means no filter).
+    inResults(results, id) {
+      if (results === null) {
+        return true;
+      }
+
+      for (let i = 0; i < results.length; i++) {
+        if (results[i]._id === id) {
+          return true;
+        }
+      }
+
+      return false;
+    },
 
     // Image URL on the Express server.
     lessonImage(imageName) {
@@ -203,32 +275,14 @@ let webstore = new Vue({
       return this.cart.length;
     },
 
-    // Keep the classes that contain the search text.
-    filteredLessons() {
+    // Keep the classes returned by the search and teacher requests.
+    activeLessons() {
       let matches = [];
-      let query = this.searchQuery.toLowerCase();
 
       for (let i = 0; i < this.lessons.length; i++) {
         let lesson = this.lessons[i];
-        let matched = false;
 
-        if (lesson.topic.toLowerCase().indexOf(query) > -1) {
-          matched = true;
-        }
-
-        if (lesson.location.toLowerCase().indexOf(query) > -1) {
-          matched = true;
-        }
-
-        if (('' + lesson.price).indexOf(query) > -1) {
-          matched = true;
-        }
-
-        if (('' + this.spacesLeft(lesson)).indexOf(query) > -1) {
-          matched = true;
-        }
-
-        if (matched) {
+        if (this.inResults(this.searchResults, lesson._id) && this.inResults(this.teacherLessons, lesson._id)) {
           matches.push(lesson);
         }
       }
@@ -240,8 +294,8 @@ let webstore = new Vue({
     sortedLessons() {
       let displayedLessons = [];
 
-      for (let i = 0; i < this.filteredLessons.length; i++) {
-        let lesson = this.filteredLessons[i];
+      for (let i = 0; i < this.activeLessons.length; i++) {
+        let lesson = this.activeLessons[i];
 
         displayedLessons.push({
           _id: lesson._id,
@@ -249,6 +303,7 @@ let webstore = new Vue({
           location: lesson.location,
           price: lesson.price,
           space: lesson.space,
+          teacherId: lesson.teacherId,
           remainingSpaces: this.spacesLeft(lesson),
           image: lesson.image,
           imageAlt: lesson.imageAlt

@@ -41,7 +41,7 @@
           <p>A little creativity, a lot to discover.</p>
         </div>
 
-        <!-- Catalogue search and sorting controls. -->
+        <!-- Catalogue search, teacher and sorting controls. -->
         <div class="catalogue-controls">
           <div class="catalogue-control search-control">
             <label for="lesson-search">Search classes</label>
@@ -49,7 +49,21 @@
               id="lesson-search"
               v-model.trim="searchQuery"
               type="search"
-              placeholder="Subject, location, price or spaces">
+              placeholder="Subject, location, price or spaces"
+              v-on:input="searchLessons()">
+          </div>
+
+          <div class="catalogue-control">
+            <label for="teacher-filter">Teacher</label>
+            <select id="teacher-filter" v-model="selectedTeacher" v-on:change="filterByTeacher()">
+              <option value="">All teachers</option>
+              <option
+                v-for="teacher in teachers"
+                v-bind:key="teacher._id"
+                v-bind:value="teacher.teacherId">
+                {{ teacher.firstName }} {{ teacher.lastName }}
+              </option>
+            </select>
           </div>
 
           <div class="catalogue-control">
@@ -74,7 +88,7 @@
 
         <p v-if="!lessons.length" class="result-count" role="status">Loading classes...</p>
         <p v-else class="result-count" role="status">Classes found: {{ sortedLessons.length }}</p>
-        <p v-if="lessons.length && !sortedLessons.length" class="no-results">No classes match your search.</p>
+        <p v-if="lessons.length && !sortedLessons.length" class="no-results">No classes match your filters.</p>
 
         <!-- Class cards and Add to Cart buttons. -->
         <div class="lesson-grid">
@@ -96,6 +110,7 @@
                   height="15">
                 {{ lesson.location }}
               </p>
+              <p v-if="teacherName(lesson)" class="teacher">Teacher: {{ teacherName(lesson) }}</p>
               <p class="price">AED {{ lesson.price }} <span>/ class</span></p>
               <p class="availability">Spaces left: {{ lesson.remainingSpaces }}</p>
               <button

@@ -300,6 +300,11 @@ button {
   color: #F64C4D;
 }
 
+.card-body .teacher {
+  color: #7A5754;
+  font-size: 13px;
+}
+
 .card-body .price {
   margin-top: auto;
   font-size: 19px;
@@ -596,6 +601,12 @@ select:focus-visible {
   padding: 24px;
   border-radius: 16px;
   background: #FFFFFF;
+}
+
+@media (max-width: 900px) {
+  .search-control {
+    flex-basis: 100%;
+  }
 }
 
 @media (max-width: 600px) {
