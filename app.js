@@ -1,19 +1,17 @@
-const { createApp } = Vue;
+let webstore = new Vue({
+  el: '#app',
 
-const myApp = createApp({
   // Shared page, cart and checkout state.
-  data() {
-    return {
-      siteName: 'perch',
-      showCheckout: false,
-      submitted: false,
-      cart: [],
-      lessons: lessons,
-      sortBy: '',
-      sortOrder: 'ascending',
-      searchQuery: '',
-      order: { name: '', phone: '' }
-    };
+  data: {
+    siteName: 'perch',
+    showCheckout: false,
+    submitted: false,
+    cart: [],
+    lessons: lessons,
+    sortBy: '',
+    sortOrder: 'ascending',
+    searchQuery: '',
+    order: { name: '', phone: '' }
   },
 
   // Actions triggered by the page controls.
@@ -86,7 +84,7 @@ const myApp = createApp({
   // Values calculated from the current state.
   computed: {
 
-    // Accept a nonempty name containing English letters only.
+    // Name must be letters only.
     validName() {
       return /^[A-Za-z]+$/.test(this.order.name);
     },
@@ -130,7 +128,7 @@ const myApp = createApp({
       return this.cart.length;
     },
 
-    // Match one literal query against the searchable class details.
+    // Keep the classes that contain the search text.
     filteredLessons() {
       let matches = [];
       let query = this.searchQuery.toLowerCase();
@@ -163,7 +161,7 @@ const myApp = createApp({
       return matches;
     },
 
-    // Sort display copies without changing the original class list.
+    // Sort a copy so the original order is kept.
     sortedLessons() {
       let displayedLessons = [];
 
@@ -266,5 +264,3 @@ const myApp = createApp({
     }
   }
 });
-
-myApp.mount('#app');
