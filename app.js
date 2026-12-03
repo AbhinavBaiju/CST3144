@@ -4,7 +4,8 @@ let webstore = new Vue({
   // Shared page, cart and checkout state.
   data: {
     siteName: 'perch',
-    apiUrl: 'http://localhost:3000',
+    // Express API hosted on Render.
+    apiUrl: 'https://m01038894-after-school.onrender.com',
     showCheckout: false,
     submitted: false,
     ordering: false,
